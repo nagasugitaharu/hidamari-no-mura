@@ -252,7 +252,7 @@ const initial=()=>({
  day:1,year:1,maxEnergy:5,energy:5,actionSlotCount:5,trainingCompletedToday:0,gameOver:false,gameOverReason:"",actionIcons:[],hp:100,hunger:80,dissatisfaction:0,dissatisfactionRate:20,dissatisfactionMaxReduction:0,
  inv:{},tools:[],buildings:[],rating:0,logs:[],
  weather:"晴れ",springWinterDays:0,autumnWinterDays:0,seasonShiftYear:1,trainingQueue:[],trainingFeedUsedToday:0,trainingFeedLimitToday:0,lambs:[],lambFeedUsedToday:0,lambFeedLimitToday:0,
- sheepGrowth:0,sheepFeedUsedToday:0,sheepFeedLimitToday:0,autoFeedSheep:false,autoFeedLamb:false,autoFeedTraining:{fish:false,driedFish:false,bread:false,leftover:false},tradeUnlockKey:null,tradeCountToday:0,craftUnlockKey:null,craftCountToday:0,pendingNextDay:{},autoMode:false,autoModeType:"hard",eventDisplayMode:"first",regularRebellionResultEnabled:false,regularRebellionPopup:false,regularRebellionLevel:"",regularRebellionPopupTitle:"",regularRebellionPopupMessage:"",gameOverPopupTitle:"",gameOverPopupMessage:"",regularRebellionResultText:"",regularRebellionResumeAuto:false,autoSpeed:1,regularRebellionDiaryText:"",autoMonitor:{status:"停止中",stage:"---",lastProgressAt:0,lastStopReason:"",records:[]},previousDayUsedLeftover:false,dailyLotteryEventFlags:{},pendingDailyLotteryEvents:[],oneTimeEventFlags:{},gameEventFlags:{elite:false,normal:false,lamb:false},newlyUnlockedEventIds:[]
+ sheepGrowth:0,sheepFeedUsedToday:0,sheepFeedLimitToday:0,autoFeedSheep:false,autoFeedLamb:false,autoFeedTraining:{fish:false,driedFish:false,bread:false,leftover:false},tradeUnlockKey:null,tradeCountToday:0,craftUnlockKey:null,craftCountToday:0,pendingNextDay:{},autoMode:false,autoModeType:"hard",eventDisplayMode:"off",regularRebellionResultEnabled:true,regularRebellionPopup:false,regularRebellionLevel:"",regularRebellionPopupTitle:"",regularRebellionPopupMessage:"",gameOverPopupTitle:"",gameOverPopupMessage:"",regularRebellionResultText:"",regularRebellionResumeAuto:false,autoSpeed:1,regularRebellionDiaryText:"",autoMonitor:{status:"停止中",stage:"---",lastProgressAt:0,lastStopReason:"",records:[]},previousDayUsedLeftover:false,dailyLotteryEventFlags:{},pendingDailyLotteryEvents:[],oneTimeEventFlags:{},gameEventFlags:{elite:false,normal:false,lamb:false},newlyUnlockedEventIds:[]
 });
 let s=initial();
 let autoLoopRunning=false;
@@ -2168,8 +2168,8 @@ function loadGame(){
   s.autoMode=!!s.autoMode;
   s.autoModeType=s.autoModeType==="normal"?"normal":"hard";
   s.autoSpeed=[1,2,Infinity].includes(s.autoSpeed)?s.autoSpeed:1;
-  if(!Object.prototype.hasOwnProperty.call(data,"eventDisplayMode"))s.eventDisplayMode=s.regularRebellionResultEnabled?"off":"on";
-  if(!["first","off","on"].includes(s.eventDisplayMode))s.eventDisplayMode="first";
+  if(!Object.prototype.hasOwnProperty.call(data,"eventDisplayMode"))s.eventDisplayMode="off";
+  if(!["first","off","on"].includes(s.eventDisplayMode))s.eventDisplayMode="off";
   s.regularRebellionResultEnabled=s.eventDisplayMode==="off";
   s.regularRebellionPopup=!!s.regularRebellionPopup;
   s.regularRebellionResultText=String(s.regularRebellionResultText||"");
